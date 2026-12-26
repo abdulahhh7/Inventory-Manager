@@ -1,11 +1,13 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
-// In-memory storage (we'll add database later)
+// In-memory storage
 let products = [
   { id: 1, name: 'Mountain Bike Helmet', price: 89.99, stock: 15 },
   { id: 2, name: 'Bike Lock', price: 29.99, stock: 8 },
@@ -63,6 +65,11 @@ app.post('/api/sales', (req, res) => {
 // GET sales data
 app.get('/api/sales', (req, res) => {
   res.json(sales);
+});
+
+// Serve index.html for all other routes
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 const PORT = process.env.PORT || 5000;
